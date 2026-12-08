@@ -1,0 +1,2 @@
+# Nexum
+Gestor de finanzas.
