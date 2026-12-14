@@ -111,7 +111,7 @@ The `create_subscription` function creates the subscription and its first price 
 
 ## 🚀 Deployment
 
-Merging into `main` deploys to **Vercel production** through GitHub Actions (`.github/workflows/deploy.yml`): tests, then `vercel build --prod` and `vercel deploy --prebuilt --prod`. `ci.yml` runs unit tests, the build and the Cypress E2E suite on every pull request.
+Merging into `main` deploys to **Vercel production** through GitHub Actions (`.github/workflows/deploy.yml`): tests, then `vercel build --prod` and `vercel deploy --prebuilt --prod`. `ci.yml` runs the unit tests and the build on every pull request. The Cypress E2E suite is not part of CI: run it locally with `npm run e2e` (needs `npm start` running) when a change calls for it.
 
 The real Supabase URL and anon key are never committed: `scripts/set-env.mjs` writes `src/environments/environment.ts` at build time from the `SUPABASE_URL` and `SUPABASE_ANON_KEY` secrets (`npm run build:prod`).
 
