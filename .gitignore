@@ -49,3 +49,6 @@ supabase/.temp/
 # Artefactos de Cypress
 cypress/screenshots/
 cypress/videos/
+
+# Vercel
+.vercel

@@ -917,7 +917,7 @@ ng build --configuration production
 ```
 
 **Hosting Options (recommended in order of preference):**
-1. **Vercel** - Automatic deployment from Git, optimized for Angular
+1. **Vercel** - Chosen. Deployed by GitHub Actions on every merge to `main` (`.github/workflows/deploy.yml`); the Supabase config is injected at build time by `scripts/set-env.mjs`
 2. **Netlify** - Simple configuration with continuous deployment
 3. **Firebase Hosting** - Integration with other Google services
 4. **GitHub Pages** - Free option for open source projects

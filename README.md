@@ -109,6 +109,21 @@ The `create_subscription` function creates the subscription and its first price 
 
 > 🐧 On WSL, Cypress needs some system libraries (`libnspr4`, `libnss3`, …) installed with `apt` before it can run.
 
+## 🚀 Deployment
+
+Merging into `main` deploys to **Vercel production** through GitHub Actions (`.github/workflows/deploy.yml`): tests, then `vercel build --prod` and `vercel deploy --prebuilt --prod`. `ci.yml` runs the unit tests and the build on every pull request. The Cypress E2E suite is not part of CI: run it locally with `npm run e2e` (needs `npm start` running) when a change calls for it.
+
+The real Supabase URL and anon key are never committed: `scripts/set-env.mjs` writes `src/environments/environment.ts` at build time from the `SUPABASE_URL` and `SUPABASE_ANON_KEY` secrets (`npm run build:prod`).
+
+GitHub secrets required (Settings → Secrets and variables → Actions, environment `production`): `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`.
+
+One-time setup:
+1. Create the Vercel project (`vercel link`) and disable its own Git auto-deploys, so only Actions deploys.
+2. Add the secrets above and protect `main` and `develop` (PR required, status check `ci` required).
+3. Add the Vercel URL to Supabase → Authentication → URL Configuration (Site URL and Redirect URLs).
+
+> ⚠️ Development and production currently share one Supabase project; split them before storing real data.
+
 ## 🗺️ Specs
 
 The project follows **Spec-Driven Development**. The specs live in [`.kiro/specs/personal-finance-dashboard/`](.kiro/specs/personal-finance-dashboard/) and are the source of truth:

@@ -58,6 +58,10 @@ git push -u origin hotfix/1.0.1
 
 Then the same as a release: PR into `main`, tag `v1.0.1`, merge `main` back into `develop`, delete the branch.
 
+## Deployment
+
+A merge into `main` (release or hotfix PR) triggers the production deploy to Vercel. See the README section "Deployment" for the workflows, secrets and one-time setup. Do not merge into `main` unless the change is ready for production.
+
 ## Commit messages
 
 [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): summary`, in English, imperative mood.
