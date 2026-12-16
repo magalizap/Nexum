@@ -17,10 +17,10 @@
 |Feature | What it does |
 |---|---|
 | **Authentication** | Email + password sign-up (with email confirmation), login, logout and persistent sessions. |
-| **Income** | Salary and rent entries with date and amount; edit, delete (with confirmation) and full history. |
+| **Income** | Salary, rent and aguinaldo (optional, not monthly) entries with date and amount; edit, delete (with confirmation) and full history. |
 | **Fixed expenses** | Insurance, mortgage, municipal tax and property tax, each with category, amount and payment date. |
 | **Subscriptions** | Monthly or annual; a price increase applies from its month on and earlier months keep their amount. Deactivating keeps the months already charged. |
-| **Tithe** | Automatically 10 % of salary income; rent is excluded. |
+| **Tithe** | Automatically 10 % of salary and aguinaldo income; rent is excluded. |
 | **Budget** | Monthly spending budget and investment allocation per period, with a change history. |
 | **Dashboard** | Totals, tithe and remaining balance for any month, plus an income-vs-expenses trend and a breakdown chart. |
 | **History** | Navigate to any period with no start date: load data from whichever month you need. |
@@ -93,7 +93,7 @@ Every table has a `user_id` and RLS: each user only sees and modifies their own 
 
 | | Table | Contents |
 |---|---|---|
-| 💵 | `incomes` | Income (`SALARY` / `RENT`). The tithe is 10 % of salaries; rent is excluded. |
+| 💵 | `incomes` | Income (`SALARY` / `RENT` / `THIRTEENTH_SALARY`). The tithe is 10 % of salaries and aguinaldo; rent is excluded. |
 | 🏠 | `fixed_expenses` | Fixed expenses by category. |
 | 🔁 | `subscriptions` | Subscriptions, without an amount; `start_period` and `end_period` (null = active). |
 | 💲 | `subscription_prices` | One price per `effective_period`; a month's cost uses the latest price whose period is ≤ that month. |

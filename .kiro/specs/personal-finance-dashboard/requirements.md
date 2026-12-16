@@ -4,7 +4,7 @@
 
 This document specifies the requirements for a personal finance management dashboard (Nexum). The system helps the user track income, fixed expenses, subscriptions, and allocations for monthly spending, investments, and the church tithe. The application is a web platform accessible from any device, initially designed for a single user with the possibility of supporting multiple users in the future.
 
-The dashboard records financial data through manual entry, keeps historical records, and calculates key financial metrics, including the 10% tithe based on salary income.
+The dashboard records financial data through manual entry, keeps historical records, and calculates key financial metrics, including the 10% tithe based on salary and thirteenth salary income.
 
 There is no mandatory start date: the user begins entering data from whichever period they need (for example, December 2026), and can enter or query any period.
 
@@ -20,9 +20,9 @@ There is no mandatory start date: the user begins entering data from whichever p
 
 **Subscription**: A recurring payment for a service that can be monthly or annual (e.g. streaming services, gym membership, language classes).
 
-**Income**: Money received by the user, including salary and rent payments.
+**Income**: Money received by the user, including salary, rent and thirteenth salary (aguinaldo) payments.
 
-**Tithe**: A religious contribution equal to 10% of salary income, destined for the church.
+**Tithe**: A religious contribution equal to 10% of salary and thirteenth salary income, destined for the church.
 
 **Investment Allocation**: A predetermined amount of money set aside each month for investments with Allaria.
 
@@ -67,6 +67,8 @@ As a user, I need to track my income sources so that I can understand my total m
 2.7 THE Nexum SHALL keep a historical record of all income entries.
 
 2.8 THE Nexum SHALL allow users to delete an income entry, after confirmation.
+
+2.9 THE Nexum SHALL allow users to record thirteenth salary (aguinaldo) income entries with a date and an amount. They are optional and not monthly: each one counts only in the period of its date.
 
 ### Requirement 3: Fixed Expense Management
 
@@ -116,7 +118,7 @@ As a user, I need the system to automatically calculate my tithe for the church 
 
 #### Acceptance Criteria
 
-5.1 WHEN salary income is recorded, THE Nexum SHALL automatically calculate 10% of that amount as the tithe.
+5.1 WHEN salary or thirteenth salary income is recorded, THE Nexum SHALL automatically calculate 10% of that amount as the tithe.
 
 5.2 THE Nexum SHALL display the calculated tithe amount for the current financial period.
 

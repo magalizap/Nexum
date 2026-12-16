@@ -10,6 +10,12 @@ import { FieldErrorComponent } from './field-error.component';
 import { IconComponent } from './icon.component';
 import { PeriodSelectorComponent } from './period-selector.component';
 
+const TYPE_LABELS: Record<IncomeType, string> = {
+  [IncomeType.SALARY]: 'Salario',
+  [IncomeType.RENT]: 'Alquiler',
+  [IncomeType.THIRTEENTH_SALARY]: 'Aguinaldo',
+};
+
 @Component({
   selector: 'app-income',
   imports: [ReactiveFormsModule, MoneyInputDirective, IconComponent, FieldErrorComponent, PeriodSelectorComponent, MoneyPipe],
@@ -18,8 +24,7 @@ import { PeriodSelectorComponent } from './period-selector.component';
     <form [formGroup]="form" (ngSubmit)="save()" novalidate>
       <label>Tipo
         <select formControlName="type">
-          <option value="SALARY">Salario</option>
-          <option value="RENT">Alquiler</option>
+          @for (t of types; track t) { <option [value]="t">{{ typeLabels[t] }}</option> }
         </select>
       </label>
       <div class="field">
@@ -47,7 +52,7 @@ import { PeriodSelectorComponent } from './period-selector.component';
         @for (i of incomes(); track i.id) {
           <tr>
             <td>{{ i.date }}</td>
-            <td><app-icon [name]="i.type" />{{ i.type === 'SALARY' ? 'Salario' : 'Alquiler' }}</td>
+            <td><app-icon [name]="i.type" />{{ typeLabels[i.type] }}</td>
             <td>{{ i.amount | money }}</td><td>{{ i.description }}</td>
             <td class="row-actions">
               @if (confirmingId() === i.id) {
@@ -70,6 +75,8 @@ export class IncomeComponent {
   private readonly service = inject(IncomeService);
   private readonly notify = inject(NotificationService);
 
+  readonly types = Object.values(IncomeType);
+  readonly typeLabels = TYPE_LABELS;
   readonly period = signal(currentPeriod());
   readonly showAll = signal(false);
   readonly incomes = signal<Income[]>([]);
