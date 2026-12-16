@@ -19,6 +19,15 @@ describe('calculateTithe (5.1, 5.3)', () => {
       ]),
     ).toBe(50_000);
   });
+  it('includes the thirteenth salary', () => {
+    expect(
+      titheFromIncomes([
+        { type: IncomeType.SALARY, amount: 1_000_000 },
+        { type: IncomeType.THIRTEENTH_SALARY, amount: 500_000 },
+        { type: IncomeType.RENT, amount: 300_000 },
+      ]),
+    ).toBe(150_000);
+  });
   it('sums several salaries and rounds to 2 decimals', () => {
     expect(
       titheFromIncomes([

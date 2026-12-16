@@ -172,7 +172,7 @@ This implementation plan details the tasks needed to build Nexum, a personal fin
 - [x] 8.5 Implement getTotalIncome
   - _Requirements: 2.6_
 
-- [x] 8.6 Implement calculateTithe (10% of salaries only)
+- [x] 8.6 Implement calculateTithe (10% of salaries and thirteenth salary)
   - _Requirements: 5.1, 5.2, 5.3_
 
 ## 9. Income Management Component
@@ -183,7 +183,7 @@ This implementation plan details the tasks needed to build Nexum, a personal fin
 - [x] 9.2 Create the form for manual income entry
   - _Requirements: 2.1, 2.2_
 
-- [x] 9.3 Implement the income type selector (SALARY/RENT)
+- [x] 9.3 Implement the income type selector (SALARY/RENT/THIRTEENTH_SALARY)
   - _Requirements: 2.1, 2.2_
 
 - [x] 9.4 Implement form validation (amount > 0, date required)
@@ -572,6 +572,11 @@ Decided on 2026-12-09: the repository is written in English (specs, README, code
 
 - [x] 29.3 Adopt git flow (`main`, `develop`, `feature/*`, `release/*`, `hotfix/*`), document it in `CONTRIBUTING.md`, and make the initial commits on `develop`
   - _Requirements: Maintainability_
+
+## 30. Thirteenth Salary (Aguinaldo) Income Type (2026-12-16)
+
+- [x] 30.1 Add the optional THIRTEENTH_SALARY income type (migration, form, label, icon), counted for the tithe
+  - _Requirements: 2.9, 5.1, 5.3_
 
 ## Checkpoint: Complete Integration
 
