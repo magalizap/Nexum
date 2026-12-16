@@ -3,10 +3,10 @@ import { round2 } from './period';
 
 export const TITHE_RATE = 0.1;
 
-/** 10% of salary income only; rent is excluded (requirements 5.1, 5.3). */
+/** 10% of salary and thirteenth salary; rent is excluded (requirements 5.1, 5.3). */
 export function titheFromIncomes(incomes: Pick<Income, 'type' | 'amount'>[]): number {
   const salary = incomes
-    .filter((i) => i.type === IncomeType.SALARY)
+    .filter((i) => i.type === IncomeType.SALARY || i.type === IncomeType.THIRTEENTH_SALARY)
     .reduce((sum, i) => sum + Number(i.amount), 0);
   return round2(salary * TITHE_RATE);
 }

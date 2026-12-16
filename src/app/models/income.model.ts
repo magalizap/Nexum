@@ -1,6 +1,7 @@
 export enum IncomeType {
   SALARY = 'SALARY',
   RENT = 'RENT',
+  THIRTEENTH_SALARY = 'THIRTEENTH_SALARY',
 }
 
 export interface Income {

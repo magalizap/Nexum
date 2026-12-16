@@ -56,6 +56,18 @@ describe('Income', () => {
     cy.backend().then((db) => expect(db.tables.incomes).to.have.length(1));
   });
 
+  it('creates an aguinaldo and lists it with its own label', () => {
+    cy.setup().as('db');
+    cy.visit('/income');
+    cy.contains('label', 'Tipo').find('select').select('Aguinaldo');
+    cy.money('Monto').type('500000');
+    cy.contains('label', 'Fecha').find('input').type('2026-12-15');
+    cy.contains('button', 'Guardar').click();
+    cy.contains('Ingreso guardado.');
+    cy.contains('tbody tr', 'Aguinaldo').should('contain', '500.000,00');
+    cy.backend().then((db) => expect(db.tables.incomes[0].type).to.eq('THIRTEENTH_SALARY'));
+  });
+
   describe('no start date', () => {
     it('the date field has no minimum and allows entering an earlier month', () => {
       cy.setup().as('db');

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Nexum is a web-based personal finance management dashboard built with Angular (frontend) and Supabase (a complete backend-as-a-service). The system lets users track income, fixed expenses, and subscriptions, and automatically calculates financial allocations, including the 10% tithe on salary.
+Nexum is a web-based personal finance management dashboard built with Angular (frontend) and Supabase (a complete backend-as-a-service). The system lets users track income, fixed expenses, and subscriptions, and automatically calculates financial allocations, including the 10% tithe on salary and thirteenth salary.
 
 ### Key Design Decisions
 
@@ -77,7 +77,7 @@ Main component that shows the consolidated financial summary.
 **Requirements Validation:** 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7
 
 #### IncomeComponent
-Income management (salary and rent).
+Income management (salary, rent and thirteenth salary).
 
 **Responsibilities:**
 - Form for manual income entry
@@ -200,7 +200,7 @@ interface IncomeService {
   updateIncome(incomeId: string, income: IncomeDTO): Promise<Income>;
   getIncomesByPeriod(period: string): Promise<Income[]>;
   getTotalIncome(period: string): Promise<number>;
-  calculateTithe(period: string): Promise<number>; // Computes 10% of salaries only
+  calculateTithe(period: string): Promise<number>; // Computes 10% of salaries and thirteenth salary
 }
 ```
 
@@ -304,7 +304,8 @@ Supabase Auth automatically manages the `auth.users` table. We do not need to cr
 ```typescript
 enum IncomeType {
   SALARY = 'SALARY',
-  RENT = 'RENT'
+  RENT = 'RENT',
+  THIRTEENTH_SALARY = 'THIRTEENTH_SALARY' // optional, not monthly
 }
 
 interface Income {
@@ -424,7 +425,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE TABLE incomes (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   user_id UUID NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
-  type VARCHAR(20) NOT NULL CHECK (type IN ('SALARY', 'RENT')),
+  type VARCHAR(20) NOT NULL CHECK (type IN ('SALARY', 'RENT', 'THIRTEENTH_SALARY')),
   amount DECIMAL(12, 2) NOT NULL CHECK (amount >= 0),
   date DATE NOT NULL,
   period VARCHAR(7) NOT NULL, -- YYYY-MM
@@ -847,7 +848,7 @@ CREATE POLICY "Users can view their own incomes"
 - Target coverage: 80%
 
 **Key tests**:
-- Tithe calculation (10% of salary, excluding rent)
+- Tithe calculation (10% of salary and thirteenth salary, excluding rent)
 - Monthly cost calculation for annual subscriptions
 - Price in force of a subscription per period (an increase does not alter earlier periods)
 - Remaining balance calculation
